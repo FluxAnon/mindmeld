@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMeld - Learn AI Concepts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🧠 MindMeld</h1>
+            <p class="tagline">Master AI Concepts Interactively</p>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="home">Home</button>
+            <button class="tab-btn" data-tab="learn">Learn</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="visualize">Visualize</button>
+            <button class="tab-btn" data-tab="progress">Progress</button>
+        </div>
+
+        <!-- Home Tab -->
+        <div id="home" class="tab-content active">
+            <div class="hero">
+                <h2>Welcome to MindMeld! 🎓</h2>
+                <p>Your interactive journey to understanding Artificial Intelligence</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>📚 Learn</h3>
+                        <p>Discover fundamental AI concepts explained in simple terms</p>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Quiz</h3>
+                        <p>Test your knowledge with interactive quizzes</p>
+                    </div>
+                    <div class="card">
+                        <h3>🎨 Visualize</h3>
+                        <p>See how neural networks actually work</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="switchTab('learn')">Start Learning →</button>
+            </div>
+        </div>
+
+        <!-- Learn Tab -->
+        <div id="learn" class="tab-content">
+            <h2>AI Concepts Library</h2>
+            <div class="lessons-grid">
+                <div class="lesson-card">
+                    <span class="difficulty beginner">Beginner</span>
+                    <h3>What is Artificial Intelligence?</h3>
+                    <p>Understand the basics of AI and how it differs from human intelligence.</p>
+                    <button class="btn btn-secondary" onclick="showLesson('ai-basics')">Read Lesson</button>
+                </div>
+                <div class="lesson-card">
+                    <span class="difficulty beginner">Beginner</span>
+                    <h3>Machine Learning Fundamentals</h3>
+                    <p>Learn how machines learn from data without being explicitly programmed.</p>
+                    <button class="btn btn-secondary" onclick="showLesson('ml-basics')">Read Lesson</button>
+                </div>
+                <div class="lesson-card">
+                    <span class="difficulty intermediate">Intermediate</span>
+                    <h3>Neural Networks 101</h3>
+                    <p>Discover the building blocks of deep learning systems.</p>
+                    <button class="btn btn-secondary" onclick="showLesson('neural-networks')">Read Lesson</button>
+                </div>
+                <div class="lesson-card">
+                    <span class="difficulty beginner">Beginner</span>
+                    <h3>Training and Testing</h3>
+                    <p>Understand how AI models are trained and evaluated.</p>
+                    <button class="btn btn-secondary" onclick="showLesson('training')">Read Lesson</button>
+                </div>
+            </div>
+
+            <!-- Lesson Modal -->
+            <div id="lessonModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeLessonModal()">&times;</span>
+                    <div id="lessonBody"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Tab -->
+        <div id="quiz" class="tab-content">
+            <h2>Test Your Knowledge</h2>
+            <div id="quizContainer">
+                <div class="quiz-start">
+                    <p>Choose a difficulty level:</p>
+                    <button class="btn btn-secondary" onclick="startQuiz('beginner')">Beginner Quiz</button>
+                    <button class="btn btn-secondary" onclick="startQuiz('all')">Mixed Quiz</button>
+                </div>
+            </div>
+            <div id="quizResults" class="hidden"></div>
+        </div>
+
+        <!-- Visualize Tab -->
+        <div id="visualize" class="tab-content">
+            <h2>Neural Network Visualizer</h2>
+            <div class="visualizer-container">
+                <div class="controls">
+                    <label>
+                        Layer Size: <input type="range" id="layerSize" min="2" max="8" value="4" oninput="updateVisualization()">
+                        <span id="sizeDisplay">4</span>
+                    </label>
+                    <button class="btn btn-secondary" onclick="animateNetwork()">Animate Network</button>
+                </div>
+                <canvas id="networkCanvas" width="600" height="400"></canvas>
+                <p class="visualization-info">
+                    Each circle is a neuron. Lines show connections with different strengths. 
+                    Brighter lines = stronger connections.
+                </p>
+            </div>
+        </div>
+
+        <!-- Progress Tab -->
+        <div id="progress" class="tab-content">
+            <h2>Your Learning Progress</h2>
+            <div class="progress-container">
+                <div class="stat-card">
+                    <h3>Lessons Completed</h3>
+                    <p class="stat-number" id="lessonsCompleted">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Quiz Score</h3>
+                    <p class="stat-number" id="quizScore">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Points</h3>
+                    <p class="stat-number" id="totalPoints">0</p>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="resetProgress()">Reset Progress</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>MindMeld © 2024 | Learn AI at your own pace 🚀</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
